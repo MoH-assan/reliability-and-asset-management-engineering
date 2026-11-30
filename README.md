@@ -1,5 +1,7 @@
 # Reliability and Asset Management
 
+> **Beta version.** This course is in development, and the materials may change.
+
 Student teaching materials for MIE1721H, prepared by Mohamed Abubakr Hassan. The course uses engineering cases to connect reliability models with decisions about design, maintenance, inspection, and replacement.
 
 | Resource | Contents |
