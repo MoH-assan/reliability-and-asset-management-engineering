@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Thirteen weeks of lectures and interactive labs for Reliability and Asset Management.">
+  <title>Reliability and Asset Management | MIE1721H</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #14375c;
+      --blue: #2050a0;
+      --ink: #172f44;
+      --text: #42596c;
+      --line: #ccd7e0;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f6f8fa;
+      color: var(--ink);
+      font: 1rem/1.6 "Segoe UI", Arial, sans-serif;
+    }
+    header { background: var(--navy); color: white; font-weight: 700; }
+    .shell { width: min(100% - 2rem, 47rem); margin-inline: auto; }
+    header .shell { padding-block: .9rem; }
+    main { padding-block: clamp(2rem, 7vw, 4.8rem); }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      line-height: 1.11;
+      letter-spacing: -.035em;
+    }
+    p { margin: 0 0 1.5rem; color: var(--text); }
+    a { color: var(--blue); text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid #9c6410; outline-offset: 4px; }
+    .primary {
+      display: inline-block;
+      padding: .68rem 1.05rem;
+      border-radius: .3rem;
+      background: var(--blue);
+      color: white;
+      text-decoration: none;
+      font-weight: 650;
+    }
+    .primary:hover { background: var(--navy); }
+    ul {
+      margin: 2rem 0 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+    li { padding: .75rem 0; border-bottom: 1px solid var(--line); }
+    footer { padding: 0 0 2rem; color: var(--text); font-size: .93rem; }
+  </style>
+</head>
+<body>
+  <header><div class="shell">MIE1721H</div></header>
+  <main class="shell">
+    <h1>Reliability and Asset Management</h1>
+    <p>Explore 13 weeks of lectures and interactive labs on how engineers measure reliability, interpret failure records, and choose maintenance and replacement policies.</p>
+    <a class="primary" href="Labs/index.html">Open the interactive course</a>
+    <ul aria-label="Downloadable course materials">
+      <li><a href="Slides/MIE1721H_All_Weeks.pdf">All 13 lectures</a></li>
+      <li><a href="OneNote_Workbook.pdf">Write-in workbook</a></li>
+      <li><a href="Slides/01_Quality_Lecture_Notes.pdf">Week 1 reading notes</a></li>
+    </ul>
+  </main>
+  <footer class="shell">Course materials prepared by Mohamed Abubakr Hassan.</footer>
+</body>
+</html>
