@@ -1,5 +1,7 @@
 # Reliability and Asset Management
 
+**[Open the course website](https://moh-assan.github.io/reliability-course/)** · [Interactive labs](https://moh-assan.github.io/reliability-course/Labs/)
+
 > **Beta version.** This course is in development, and the materials may change.
 
 Student teaching materials for MIE1721H, prepared by Mohamed Abubakr Hassan. The course uses engineering cases to connect reliability models with decisions about design, maintenance, inspection, and replacement.

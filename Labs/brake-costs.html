@@ -26,6 +26,9 @@ button:hover{background:#f4f8fc}button:focus-visible,input:focus-visible,a:focus
 .brake-visuals{display:grid;grid-template-columns:1.27fr 1fr;gap:24px;margin-top:20px}
 .brake-visuals figure{min-width:0;margin:0;padding:13px;border:1px solid #d7e2ed;border-radius:5px}
 .brake-visuals figcaption{font-weight:600;margin:0 0 7px}
+.brake-clock-note{margin:0 0 6px;color:#536679;font-size:.88rem}
+#brakeAssumptions{margin:0 0 5px;font-size:1rem}#lab-brakecost .assumptions ul{margin:0;padding-left:20px}
+#lab-brakecost .assumptions li+li{margin-top:5px}
 .brake-visuals .legend{gap:7px 12px;margin:6px 0}.brake-visuals .legend i{border-radius:2px}
 .brake-visuals .chart{overflow-x:auto}.brake-visuals .chart svg{min-width:0}
 .brake-controls{align-items:center;grid-template-columns:1fr 1fr auto}.brake-controls button{justify-self:start}
@@ -50,7 +53,9 @@ button:hover{background:#f4f8fc}button:focus-visible,input:focus-visible,a:focus
 <div id="brakeCostMetrics" class="metrics"></div>
 <p id="brakeCostStatus" class="takeaway" role="status"></p>
 <div class="brake-visuals">
-<figure><figcaption>Wear and shop visits</figcaption><div id="brakeTimeline" class="chart"></div>
+<figure><figcaption>Wear and shop visits</figcaption>
+<p class="brake-clock-note">The top plot shows 24 operating hours. Shop visits and costs are counted over 24 scheduled hours.</p>
+<div id="brakeTimeline" class="chart"></div>
 <div class="legend"><span><i style="background:#2050a0"></i>First standard set</span><span><i style="background:#914889"></i>After a change or in the shop</span><span><i style="background:#15705a"></i>Durable pad</span></div>
 </figure>
 <figure><figcaption>How life and service time change the decision</figcaption><div id="brakeCostMap" class="chart"></div>
@@ -58,7 +63,16 @@ button:hover{background:#f4f8fc}button:focus-visible,input:focus-visible,a:focus
 </figure>
 </div>
 <p class="prompt">Try a 12-hour standard pad with 2 hours in the shop. Does your recommendation change? Then reset and increase shop time to 8 hours. Why does one booked change disappear?</p>
-<p class="assumptions">Replace the standard pad when its stopping distance reaches 185 ft. Each new set starts at 179 ft. Each job begun before hour 24 costs $300 for parts and labour. Charge $100 for every shop hour inside the schedule. Brake wear pauses in the shop.</p>
+<section class="assumptions" aria-labelledby="brakeAssumptions">
+<h2 id="brakeAssumptions">Model assumptions</h2>
+<ul>
+<li><strong>Purchase prices stay fixed.</strong> The standard pad has no purchase premium. The durable pad costs $600 extra. Both prices are independent of the two sliders.</li>
+<li><strong>Parts and labour cost $300 per change.</strong> The shop-time slider changes the timing and downtime. The $300 charge stays fixed. Each hour of lost service costs $100.</li>
+<li><strong>Wear follows the reference curves.</strong> Each standard set starts at 179 ft and reaches the 185 ft limit after the selected operating life. A change restores it to 179 ft. Wear pauses in the shop. The durable set lasts the full schedule without a change.</li>
+<li><strong>Compare the first 24 scheduled hours.</strong> Count each job started before hour 24 and only the shop hours inside the window.</li>
+<li><strong>Both pads have zero value at the cutoff.</strong> Treat them as discarded with no salvage credit or disposal charge. The comparison assigns no dollar value to a shorter stopping distance within the acceptable range.</li>
+</ul>
+</section>
 </article></main>
 <script>
 (() => {
@@ -129,16 +143,17 @@ button:hover{background:#f4f8fc}button:focus-visible,input:focus-visible,a:focus
     b+=text(x(24),y(185)-8,'185 ft limit','end','#a64329','small');
     b+=line(x(0),44,x(0),196,C.muted)+line(x(0),196,x(24),196,C.muted);
     b+=line(x(0),y(179),x(24),y(185),durablePad,2.6,'9 5');
-    b+='<defs><clipPath id="brakeOperatingClip"><rect x="0" y="42" width="'+x(up)+'" height="154"/></clipPath></defs>';
+    // The wear comparison has its own operating clock. The schedule below
+    // limits shop charges and actual driving, even if the wear plot continues.
+    b+='<defs><clipPath id="brakeOperatingClip"><rect x="0" y="42" width="'+x(brakeCase.hours)+'" height="154"/></clipPath></defs>';
     b+='<g clip-path="url(#brakeOperatingClip)">';
-    for(let start=0;start<up;start+=life) {
+    for(let start=0;start<brakeCase.hours;start+=life) {
       const curve=MIEQualitySamples.standardPath(age=>x(start+age*life/8),y,8);
       if(start>0)b+=line(x(start),y(185),x(start),y(179),servicedPad,2.2,'3 4');
       b+='<path d="'+curve+'" fill="none" stroke="'+(start===0?C.blue:servicedPad)+'" stroke-width="2.8"'+
         (start===0?'':' stroke-dasharray="3 4"')+'/>';
     }
     b+='</g>';
-    if(up<24)b+=line(x(up),y(185)+4,x(up),196,C.muted,1.2,'4 4');
     b+=text(375,242,'Cumulative operating time (h)');
     b+=text(64,275,'Standard pad shop visits','start')+line(x(0),298,x(24),298,C.line,2);
     for(const {start,end} of visits) {
@@ -150,8 +165,8 @@ button:hover{background:#f4f8fc}button:focus-visible,input:focus-visible,a:focus
       b+=line(x(hour),307,x(hour),312,C.muted)+text(x(hour),329,hour,'middle',C.muted,'small');
     }
     b+=text(375,353,'Elapsed scheduled time (h)');
-    return svg(b,'Stopping distance and planned shop visits. Standard pad life '+life+' hours, each visit takes '+
-      service+' hours, and '+up+' hours of driving fit into the scheduled window.',369,720);
+    return svg(b,'Wear through 24 operating hours and shop visits within 24 scheduled hours. Standard pad life '+life+
+      ' hours, each visit takes '+service+' hours, and '+up+' hours of driving fit into the scheduled window.',369,720);
   }
 
   const brakeSavingsBands=[
