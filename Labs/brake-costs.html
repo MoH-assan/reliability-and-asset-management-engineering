@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIE1721H · Brake pad costs</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#15283b;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:#2050a0;color:#fff}header div{max-width:1350px;margin:auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:#fff;text-underline-offset:3px}main{max-width:1350px;margin:auto;padding:22px}
+.lab-panel{background:#fff;padding:24px;border:1px solid #d7e2ed;border-radius:6px}
+h1{font-size:clamp(1.45rem,3vw,1.8rem);line-height:1.2;margin:0 0 12px}.intro{font-size:1.1rem;max-width:85ch}
+.controls{display:grid;gap:18px;background:#eaf3fa;padding:18px;margin:20px 0;border-radius:5px}
+label{display:block;font-weight:600}label output{float:right;color:#2050a0;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#2050a0;display:block;margin:12px 0 2px}
+button{font:inherit;cursor:pointer;background:white;color:#304050;border:1px solid #a9bed6;border-radius:5px;padding:8px 14px}
+button:hover{background:#f4f8fc}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d38d22;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:18px 0}
+.metric{padding:13px 16px;border-left:4px solid #2050a0;background:#f4f8fc}
+.metric strong{display:block;font-size:1.4rem;color:#304050;font-variant-numeric:tabular-nums}.metric span{color:#536679;font-size:.88rem}
+.takeaway{background:#eaf3fa;padding:14px 18px;font-weight:600}.prompt{padding:11px 16px;border-left:3px solid #e09134}
+.assumptions{border-top:1px solid #d7e2ed;padding-top:12px;color:#536679;font-size:.88rem}
+.chart{width:100%;background:#fff}.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;font-size:.86rem}.legend i{width:12px;height:12px;display:inline-block;margin-right:6px}
+@media(max-width:720px){main{padding:10px}.lab-panel{padding:17px}.metrics{grid-template-columns:1fr 1fr}}
+.brake-visuals{display:grid;grid-template-columns:1.27fr 1fr;gap:24px;margin-top:20px}
+.brake-visuals figure{min-width:0;margin:0;padding:13px;border:1px solid #d7e2ed;border-radius:5px}
+.brake-visuals figcaption{font-weight:600;margin:0 0 7px}
+.brake-visuals .legend{gap:7px 12px;margin:6px 0}.brake-visuals .legend i{border-radius:2px}
+.brake-visuals .chart{overflow-x:auto}.brake-visuals .chart svg{min-width:0}
+.brake-controls{align-items:center;grid-template-columns:1fr 1fr auto}.brake-controls button{justify-self:start}
+@media(max-width:1050px){.brake-visuals{grid-template-columns:1fr}}
+@media(max-width:600px){
+  .brake-controls{grid-template-columns:1fr}
+  #brakeTimeline svg text{font-size:24px}#brakeTimeline svg text.small{font-size:21px}
+  #brakeCostMap svg text{font-size:20px}#brakeCostMap svg text.small{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header><div><strong>MIE1721H · Reliability and Asset Management</strong><a href="index.html">All interactive labs</a></div></header>
+<main><article class="lab-panel" id="lab-brakecost">
+<h1>When is the durable pad worth the premium?</h1>
+<p class="intro">Compare the two pads over the same 24 scheduled hours. Change how long a standard pad lasts and how long each change takes. The durable pad costs $600 extra and lasts the full schedule.</p>
+<div class="controls brake-controls">
+<label for="brakeLife">Standard-pad time to failure <output id="brakeLifeOut" for="brakeLife"></output><input id="brakeLife" type="range" min="4" max="24" value="8" step="1"></label>
+<label for="brakeService">Shop time per change <output id="brakeServiceOut" for="brakeService"></output><input id="brakeService" type="range" min="0" max="8" value="2" step=".5"></label>
+<button id="brakeReset" type="button">Reset to lecture case</button>
+</div>
+<div id="brakeCostMetrics" class="metrics"></div>
+<p id="brakeCostStatus" class="takeaway" role="status"></p>
+<div class="brake-visuals">
+<figure><figcaption>Wear and shop visits</figcaption><div id="brakeTimeline" class="chart"></div>
+<div class="legend"><span><i style="background:#2050a0"></i>First standard set</span><span><i style="background:#914889"></i>After a change or in the shop</span><span><i style="background:#15705a"></i>Durable pad</span></div>
+</figure>
+<figure><figcaption>How life and service time change the decision</figcaption><div id="brakeCostMap" class="chart"></div>
+<div class="legend"><span><i style="background:#dfac75"></i>Standard saves $300 or more</span><span><i style="background:#f3d9ba"></i>Standard saves under $300</span><span><i style="background:#e3e9ef"></i>Equal cost</span><span><i style="background:#c4e4db"></i>Durable saves under $300</span><span><i style="background:#79c0aa"></i>Durable saves $300 or more</span></div>
+</figure>
+</div>
+<p class="prompt">Try a 12-hour standard pad with 2 hours in the shop. Does your recommendation change? Then reset and increase shop time to 8 hours. Why does one booked change disappear?</p>
+<p class="assumptions">Replace the standard pad when its stopping distance reaches 185 ft. Each new set starts at 179 ft. Each job begun before hour 24 costs $300 for parts and labour. Charge $100 for every shop hour inside the schedule. Brake wear pauses in the shop.</p>
+</article></main>
+<script>
+(() => {
+  'use strict';
+  const hours = [0, 4, 6, 8, 9];
+  const referencePad = [179,181,183,185,187];
+  function wearPath(values,x,y,lastAge=9) {
+    const slopes=hours.slice(1).map((t,i)=>(values[i+1]-values[i])/(t-hours[i]));
+    const tangent=hours.map((_,i)=>{
+      if(i===0)return slopes[0];
+      if(i===slopes.length)return slopes[i-1];
+      return 2/(1/slopes[i-1]+1/slopes[i]);
+    });
+    let d='M '+x(hours[0])+' '+y(values[0]);
+    for(let i=0;i<slopes.length && hours[i+1]<=lastAge;i++){
+      const dt=(hours[i+1]-hours[i])/3;
+      d+=' C '+x(hours[i]+dt)+' '+y(values[i]+dt*tangent[i])+' '+
+        x(hours[i+1]-dt)+' '+y(values[i+1]-dt*tangent[i+1])+' '+x(hours[i+1])+' '+y(values[i+1]);
+    }
+    return d;
+  }
+
+  const MIEQualitySamples = {standardPath: (x,y,lastAge) => wearPath(referencePad,x,y,lastAge)};
+  const $ = id => document.getElementById(id);
+  const C = {blue:'#2050A0',navy:'#304050',pale:'#EAF3FA',line:'#A9BED6',red:'#BE4748',green:'#388856',orange:'#E09134',muted:'#667788'};
+
+  const fmt = (x,d=1) => Number(x).toLocaleString('en-CA',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const val = id => Number($(id).value);
+  const metric = (value,label) => '<div class="metric"><strong>'+value+'</strong><span>'+label+'</span></div>';
+  const out = (id,value) => $(id+'Out').value=value;
+  function svg(body,label,h=320,w=1000) {
+    return '<svg role="img" aria-label="'+label+'" viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg"><style>text{font-family:Segoe UI,Arial,sans-serif;fill:'+C.navy+';font-size:17px}.small{font-size:14px}</style>'+body+'</svg>';
+  }
+  function line(x1,y1,x2,y2,color=C.line,width=1,dash='') {
+    return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+width+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+  }
+  function text(x,y,s,anchor='middle',color=C.navy,cls='') {
+    return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" style="fill:'+color+'"'+(cls?' class="'+cls+'"':'')+'>'+s+'</text>';
+  }
+
+  const brakeCase = {hours:24, partsAndLabour:300, shopRate:100, durablePremium:600, life:8, service:2};
+  const servicedPad = '#914889';
+  const durablePad = '#15705a';
+  const dollars = amount => '$'+fmt(amount,0);
+
+  function brakeSchedule(life,service) {
+    const visits=[];
+    for(let start=life,driving=life;start<brakeCase.hours;start+=life+service,driving+=life) {
+      visits.push({start,end:Math.min(start+service,brakeCase.hours),driving});
+    }
+    const downtime=visits.reduce((hours,visit)=>hours+visit.end-visit.start,0);
+    const changeCost=visits.length*brakeCase.partsAndLabour;
+    const downtimeCost=downtime*brakeCase.shopRate;
+    const breakEven=changeCost+downtimeCost;
+    return {life,service,visits,downtime,up:brakeCase.hours-downtime,changeCost,downtimeCost,
+      breakEven,savings:breakEven-brakeCase.durablePremium};
+  }
+
+  function brakeTimeline({life,service,visits,up}) {
+    const x=hours=>64+hours*25.9;
+    const y=distance=>185-(distance-179)*20;
+    let b=text(64,25,'Stopping distance from 60 mph (ft)','start');
+    b+='<rect x="'+x(0)+'" y="'+y(185)+'" width="'+(x(24)-x(0))+'" height="'+(y(179)-y(185))+'" fill="'+C.pale+'"/>';
+    for(const distance of [179,181,183,185]) {
+      b+=line(x(0),y(distance),x(24),y(distance),distance===185?'#a64329':C.line,1,distance===185?'6 4':'')
+        +text(x(0)-9,y(distance)+5,distance,'end',C.muted,'small');
+    }
+    b+=text(x(24),y(185)-8,'185 ft limit','end','#a64329','small');
+    b+=line(x(0),44,x(0),196,C.muted)+line(x(0),196,x(24),196,C.muted);
+    b+=line(x(0),y(179),x(24),y(185),durablePad,2.6,'9 5');
+    b+='<defs><clipPath id="brakeOperatingClip"><rect x="0" y="42" width="'+x(up)+'" height="154"/></clipPath></defs>';
+    b+='<g clip-path="url(#brakeOperatingClip)">';
+    for(let start=0;start<up;start+=life) {
+      const curve=MIEQualitySamples.standardPath(age=>x(start+age*life/8),y,8);
+      if(start>0)b+=line(x(start),y(185),x(start),y(179),servicedPad,2.2,'3 4');
+      b+='<path d="'+curve+'" fill="none" stroke="'+(start===0?C.blue:servicedPad)+'" stroke-width="2.8"'+
+        (start===0?'':' stroke-dasharray="3 4"')+'/>';
+    }
+    b+='</g>';
+    if(up<24)b+=line(x(up),y(185)+4,x(up),196,C.muted,1.2,'4 4');
+    b+=text(375,242,'Cumulative operating time (h)');
+    b+=text(64,275,'Standard pad shop visits','start')+line(x(0),298,x(24),298,C.line,2);
+    for(const {start,end} of visits) {
+      b+='<rect data-brake-shop="" data-start="'+start+'" data-end="'+end+'" x="'+x(start)+'" y="290" width="'+
+        Math.max(2,x(end)-x(start))+'" height="16" rx="1.5" fill="'+servicedPad+'"/>';
+    }
+    for(const hour of [0,4,8,12,16,20,24]) {
+      b+=line(x(hour),196,x(hour),201,C.muted)+text(x(hour),219,hour,'middle',C.muted,'small');
+      b+=line(x(hour),307,x(hour),312,C.muted)+text(x(hour),329,hour,'middle',C.muted,'small');
+    }
+    b+=text(375,353,'Elapsed scheduled time (h)');
+    return svg(b,'Stopping distance and planned shop visits. Standard pad life '+life+' hours, each visit takes '+
+      service+' hours, and '+up+' hours of driving fit into the scheduled window.',369,720);
+  }
+
+  const brakeSavingsBands=[
+    {max:-300,color:'#dfac75'},{max:-1,color:'#f3d9ba'},{max:0,color:'#e3e9ef'},
+    {max:299,color:'#c4e4db'},{max:Infinity,color:'#79c0aa'}
+  ];
+  const brakeMap={x:66,y:40,cellWidth:22,cellHeight:16,minLife:4,maxLife:24,maxService:8,step:.5};
+  function brakeMapPosition(life,service) {
+    return [brakeMap.x+(life-brakeMap.minLife)*brakeMap.cellWidth,
+      brakeMap.y+(brakeMap.maxService-service)/brakeMap.step*brakeMap.cellHeight];
+  }
+
+  function brakeCostMap() {
+    const {minLife,maxLife,maxService,step,cellWidth,cellHeight}=brakeMap;
+    let b=text(66,24,'Cheaper option and savings','start');
+    for(let life=minLife;life<=maxLife;life++) {
+      for(let service=0;service<=maxService;service+=step) {
+        const [x,y]=brakeMapPosition(life,service);
+        const {savings}=brakeSchedule(life,service);
+        const {color}=brakeSavingsBands.find(band=>savings<=band.max);
+        const result=savings===0?'Equal cost':(savings>0?'Durable':'Standard')+' saves '+dollars(Math.abs(savings));
+        b+='<rect x="'+x+'" y="'+y+'" width="'+cellWidth+'" height="'+cellHeight+'" fill="'+color+
+          '" stroke="#fff" stroke-width=".55"><title>'+life+' h life · '+service+' h in shop · '+result+'</title></rect>';
+      }
+    }
+    const bottom=brakeMapPosition(minLife,0)[1]+cellHeight;
+    for(const life of [4,8,12,16,20,24]) {
+      const [x]=brakeMapPosition(life,0);
+      b+=text(x+cellWidth/2,bottom+22,life,'middle',C.muted,'small');
+    }
+    for(const service of [0,2,4,6,8]) {
+      const [,y]=brakeMapPosition(minLife,service);
+      b+=text(57,y+cellHeight/2+5,service,'end',C.muted,'small');
+    }
+    b+='<g transform="translate(19 '+((bottom+brakeMap.y)/2)+') rotate(-90)">'+text(0,0,'Shop time per change (h)')+'</g>';
+    b+=text((brakeMap.x+brakeMapPosition(maxLife,0)[0]+cellWidth)/2,bottom+46,'Standard-pad life (operating h)');
+    b+='<g id="brakeMapMarker" pointer-events="none"><rect x="1" y="1" width="'+(cellWidth-2)+'" height="'+
+      (cellHeight-2)+'" fill="none" stroke="white" stroke-width="3"/><rect x="1" y="1" width="'+(cellWidth-2)+
+      '" height="'+(cellHeight-2)+'" fill="none" stroke="'+C.navy+'" stroke-width="1.8"/></g>';
+    return svg(b,'Cost comparison for standard-pad life against shop time. The outlined cell shows the slider settings.',
+      bottom+58,550);
+  }
+
+  function renderBrakeCost() {
+    const result=brakeSchedule(val('brakeLife'),val('brakeService'));
+    const {life,service,visits,downtime,up,changeCost,downtimeCost,breakEven,savings}=result;
+    out('brakeLife',life+' h');out('brakeService',service+' h');
+    $('brakeCostMetrics').innerHTML=metric(dollars(breakEven),'Break-even premium')
+      +metric(visits.length,'Booked changes')+metric(up+' of 24 h','Available to drive')
+      +metric(dollars(Math.abs(savings)),savings===0?'Equal cost':(savings>0?'Durable':'Standard')+' saves');
+    $('brakeCostStatus').textContent='Standard pads cost '+dollars(breakEven)+' ('+dollars(changeCost)+' for changes and '+
+      dollars(downtimeCost)+' for '+downtime+' h of lost service). With durable pads at '+dollars(brakeCase.durablePremium)+
+      ', '+(savings===0?'the options tie.':(savings>0?'the durable option':'the standard option')+' saves '+dollars(Math.abs(savings))+'.');
+    $('brakeTimeline').innerHTML=brakeTimeline(result);
+    if(!$('brakeMapMarker'))$('brakeCostMap').innerHTML=brakeCostMap();
+    const [x,y]=brakeMapPosition(life,service);
+    $('brakeMapMarker').setAttribute('transform','translate('+x+' '+y+')');
+    return result;
+  }
+
+  $('brakeLife').addEventListener('input',renderBrakeCost);
+  $('brakeService').addEventListener('input',renderBrakeCost);
+  $('brakeReset').addEventListener('click',()=>{
+    $('brakeLife').value=brakeCase.life;
+    $('brakeService').value=brakeCase.service;
+    renderBrakeCost();
+  });
+  renderBrakeCost();
+})();
+</script>
+</body>
+</html>
