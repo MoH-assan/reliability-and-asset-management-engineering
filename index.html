@@ -3,76 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Thirteen weeks of lectures and interactive labs for Reliability and Asset Management.">
-  <title>Reliability and Asset Management | MIE1721H</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --navy: #14375c;
-      --blue: #2050a0;
-      --ink: #172f44;
-      --text: #42596c;
-      --line: #ccd7e0;
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #f6f8fa;
-      color: var(--ink);
-      font: 1rem/1.6 "Segoe UI", Arial, sans-serif;
-    }
-    header { background: var(--navy); color: white; font-weight: 700; }
-    .shell { width: min(100% - 2rem, 47rem); margin-inline: auto; }
-    header .shell { padding-block: .9rem; }
-    main { padding-block: clamp(2rem, 7vw, 4.8rem); }
-    h1 {
-      margin: 0 0 1rem;
-      font-size: clamp(2rem, 6vw, 3.4rem);
-      line-height: 1.11;
-      letter-spacing: -.035em;
-    }
-    p { margin: 0 0 1.5rem; color: var(--text); }
-    .beta-note {
-      padding: .65rem .85rem;
-      border-left: 3px solid var(--blue);
-      background: #eaf1f8;
-    }
-    a { color: var(--blue); text-underline-offset: 3px; }
-    a:focus-visible { outline: 3px solid #9c6410; outline-offset: 4px; }
-    .primary {
-      display: inline-block;
-      padding: .68rem 1.05rem;
-      border-radius: .3rem;
-      background: var(--blue);
-      color: white;
-      text-decoration: none;
-      font-weight: 650;
-    }
-    .primary:hover { background: var(--navy); }
-    ul {
-      margin: 2rem 0 0;
-      padding: 0;
-      list-style: none;
-      border-top: 1px solid var(--line);
-    }
-    li { padding: .75rem 0; border-bottom: 1px solid var(--line); }
-    footer { padding: 0 0 2rem; color: var(--text); font-size: .93rem; }
-  </style>
+  <title>Slides · MIE1721H</title>
+  <link rel="stylesheet" href="course.css">
 </head>
-<body>
-  <header><div class="shell">MIE1721H</div></header>
-  <main class="shell">
-    <h1>Reliability and Asset Management</h1>
-    <p class="beta-note"><strong>Beta version.</strong> This course is in development, and the materials may change.</p>
-    <p>Explore 13 weeks of lectures and interactive labs on how engineers measure reliability, interpret failure records, and choose maintenance and replacement policies.</p>
-    <a class="primary" href="Labs/index.html">Open the interactive course</a>
-    <ul aria-label="Downloadable course materials">
-      <li><a href="Slides/MIE1721H_All_Weeks.pdf">All 13 lectures</a></li>
+<body class="course-page">
+  <header class="course-header">
+    <div class="course-shell course-brand"><strong>MIE1721H</strong><span>Reliability and Asset Management</span></div>
+    <nav class="course-tabs course-shell" aria-label="Course materials">
+      <a href="index.html" aria-current="page">Slides</a>
+      <a href="Labs/index.html">Interactive material</a>
+    </nav>
+  </header>
+  <main class="course-shell">
+    <h1>Slides</h1>
+    <a class="course-button" href="Slides/MIE1721H_All_Weeks.pdf">Open all 13 weeks (PDF)</a>
+    <h2>Weekly slides</h2>
+    <ul class="course-lectures">
+      <li><a href="Slides/01_Quality.pdf"><span class="course-week-number">Week 1</span> <span>Quality and the course map</span></a></li>
+      <li><a href="Slides/02_Reliability.pdf"><span class="course-week-number">Week 2</span> <span>Reliability from life data</span></a></li>
+      <li><a href="Slides/03_System_Reliability.pdf"><span class="course-week-number">Week 3</span> <span>System reliability</span></a></li>
+      <li><a href="Slides/04_Failure_Data.pdf"><span class="course-week-number">Week 4</span> <span>Failure data</span></a></li>
+      <li><a href="Slides/05_Design_and_Manufacture.pdf"><span class="course-week-number">Week 5</span> <span>Design and manufacture</span></a></li>
+      <li><a href="Slides/06_Maintenance_and_Availability.pdf"><span class="course-week-number">Week 6</span> <span>Maintenance and availability</span></a></li>
+      <li><a href="Slides/07_Capital_Replacement.pdf"><span class="course-week-number">Week 7</span> <span>Capital replacement</span></a></li>
+      <li><a href="Slides/08_Age_Replacement.pdf"><span class="course-week-number">Week 8</span> <span>Age replacement</span></a></li>
+      <li><a href="Slides/09_Condition_Based_Replacement.pdf"><span class="course-week-number">Week 9</span> <span>Condition-based replacement</span></a></li>
+      <li><a href="Slides/10_Protective_Systems.pdf"><span class="course-week-number">Week 10</span> <span>Protective systems</span></a></li>
+      <li><a href="Slides/11_Inspection_Intervals.pdf"><span class="course-week-number">Week 11</span> <span>Inspection intervals</span></a></li>
+      <li><a href="Slides/12_AI_and_RUL.pdf"><span class="course-week-number">Week 12</span> <span>AI and remaining useful life</span></a></li>
+      <li><a href="Slides/13_Integrated_Case.pdf"><span class="course-week-number">Week 13</span> <span>Integrated case</span></a></li>
+    </ul>
+    <ul class="course-resources" aria-label="Additional reading and worksheets">
       <li><a href="OneNote_Workbook.pdf">Write-in workbook</a></li>
-      <li><a href="Slides/01_Quality_Lecture_Notes.pdf">Week 1 reading notes</a></li>
+      <li><a href="Slides/01_Quality_Lecture_Notes.pdf">Week 1 lecture notes</a></li>
     </ul>
   </main>
-  <footer class="shell">Course materials prepared by Mohamed Abubakr Hassan.</footer>
+  <footer class="course-shell course-note">Beta course materials · Mohamed Abubakr Hassan</footer>
 </body>
 </html>
