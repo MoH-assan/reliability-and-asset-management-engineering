@@ -38,7 +38,9 @@
     // shows the selected row at the same aspect ratio as the source PDF.
     const start = page - (page - 1) % pagesPerImage;
     const rows = Math.min(pagesPerImage, slideCount - start + 1);
-    const url = 'media/week-' + week + '-pages-' + start + '.webp';
+    const edition = dialog.dataset.previewEdition ?? '';
+    const version = dialog.dataset.previewVersion ? '?v=' + dialog.dataset.previewVersion : '';
+    const url = 'media/' + edition + 'week-' + week + '-pages-' + start + '.webp' + version;
     const image = new Image();
     image.src = url;
     try {

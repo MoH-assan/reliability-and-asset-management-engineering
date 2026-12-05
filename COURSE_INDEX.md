@@ -1,8 +1,14 @@
 # MIE1721H · Reliability and Asset Management
 
+## Current Recast opening lectures
+
+[Course introduction and quality](Slides/Recast/01_Quality.pdf) is the current 77-slide lecture used in the Brake pad costs preview. Its cross-lecture links use [the companion Recast reliability lecture](Slides/Recast/02_Reliability.pdf).
+
+## Archived thirteen-week release
+
 Open [all thirteen lectures](Slides/MIE1721H_All_Weeks.pdf) as one bookmarked PDF, or select one weekly file below. For live teaching, insert a weekly PDF into OneNote as a printout. The [49-page write-in workbook](OneNote_Workbook.pdf) collects the blank graphs, tables and diagrams. Its footers point back to the corresponding lecture pages.
 
-[Open the interactive material](Labs/index.html) for the Brake pad costs activity and its slide preview.
+[Open the interactive material](Labs/index.html) for Brake pad costs and the ten-pump lab.
 
 Week 1 opens with the course map. In Leila’s brake case, students compare the purchase, maintenance and downtime costs of two pad designs. They read five wear curves at hours 6 and 8, then use the change in the probability of meeting one requirement to discuss mission reliability. The [lecture notes for OneNote](Slides/01_Quality_Lecture_Notes.pdf) follow the same case.
 
