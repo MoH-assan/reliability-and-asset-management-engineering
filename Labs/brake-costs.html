@@ -1,9 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MIE1721H · Brake pad costs</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Brake pad costs · Reliability and Asset Management Engineering</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#15283b;font:16px/1.5 "Segoe UI",Arial,sans-serif}
 main{max-width:1350px;margin:auto;padding:22px}
@@ -38,44 +39,35 @@ button:hover{background:#f4f8fc}button:focus-visible,input:focus-visible,a:focus
   #brakeCostMap svg text{font-size:20px}#brakeCostMap svg text.small{font-size:17px}
 }
 
-#brakeAssumptions,.lab-background summary{font-weight:650;cursor:pointer}
-.lab-background{color:#304050;border-top:1px solid #d7e2ed;padding-top:.8rem;margin-top:1rem}
-.lab-background p{max-width:72ch}
-.lab-background button{background:#eaf3fa;color:#2050a0}
-.slide-preview{width:min(1040px,calc(100% - 1.25rem));max-height:calc(100dvh - 1.25rem);padding:0 0 .7rem;border:1px solid #a9bed6;border-radius:.55rem;color:#15283b;overflow:auto}
-.slide-preview::backdrop{background:#15283bc9}
-.slide-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.65rem .8rem}
-.slide-preview h2{font-size:1rem;margin:0}
-.slide-preview-actions{display:flex;align-items:center;gap:.4rem}
-.slide-preview-actions button{white-space:nowrap}
-.slide-preview figure{margin:0 .8rem;overflow:auto;max-height:calc(100dvh - 5.5rem)}
-.slide-preview.zoomed img{width:max(140%,880px);max-height:none;object-fit:initial}
-.slide-preview img{display:block;width:100%;height:auto;max-height:calc(100dvh - 6rem);object-fit:contain;background:#f4f7fa}
-@media(max-width:450px){.slide-preview-bar{padding-inline:.55rem}.slide-preview figure{margin-inline:.55rem}.slide-preview-actions button{padding:.4rem .6rem}}
+#brakeAssumptions{font-weight:650;cursor:pointer}
 </style>
-<link rel="stylesheet" href="../course.css">
-</head>
+<link href="../course.css" rel="stylesheet"/>
+<link href="slide-preview.css" rel="stylesheet"/><script defer="" src="slide-preview.js"></script></head>
 <body>
 <header class="course-header">
-  <div class="course-shell course-brand"><strong>MIE1721H</strong><span>Reliability and Asset Management</span><a class="course-back" href="index.html">All activities</a></div>
+<div class="course-shell course-brand"><strong>Reliability and Asset Management Engineering</strong><a class="course-back" href="index.html">All activities</a></div>
 </header>
 <main><article class="lab-panel" id="lab-brakecost">
 <h1>When is the durable pad worth the premium?</h1>
-<p class="intro">Change how long the standard pad lasts and how long a change takes. Compare the two pads over 24 scheduled hours.</p>
+<p class="intro">Change how long the standard pad lasts and how long a change takes. Compare the two pads over 24 scheduled hours.</p><details class="lab-background">
+<summary>Background</summary>
+<p>Leila must keep a car available over a 24-hour schedule. Durable pads cost more at purchase. Standard pads can require several shop visits, each with a parts-and-labour charge and time off the road. The break-even premium is the most she can pay for the durable pads before the two options cost the same.</p>
+<button aria-haspopup="dialog" data-preview-page="12" id="openSlidePreview" type="button">Preview the related course slide</button>
+</details>
 <div class="controls brake-controls">
-<label for="brakeLife">Standard-pad time to failure <output id="brakeLifeOut" for="brakeLife"></output><input id="brakeLife" type="range" min="4" max="24" value="8" step="1"></label>
-<label for="brakeService">Shop time per change <output id="brakeServiceOut" for="brakeService"></output><input id="brakeService" type="range" min="0" max="8" value="2" step=".5"></label>
+<label for="brakeLife">Standard-pad time to failure <output for="brakeLife" id="brakeLifeOut"></output><input id="brakeLife" max="24" min="4" step="1" type="range" value="8"/></label>
+<label for="brakeService">Shop time per change <output for="brakeService" id="brakeServiceOut"></output><input id="brakeService" max="8" min="0" step=".5" type="range" value="2"/></label>
 <button id="brakeReset" type="button">Reset to lecture case</button>
 </div>
-<div id="brakeCostMetrics" class="metrics"></div>
-<p id="brakeCostStatus" class="takeaway" role="status"></p>
+<div class="metrics" id="brakeCostMetrics"></div>
+<p class="takeaway" id="brakeCostStatus" role="status"></p>
 <div class="brake-visuals">
 <figure><figcaption>Wear and shop visits</figcaption>
 <p class="brake-clock-note">The top plot shows 24 operating hours. Shop visits and costs are counted over 24 scheduled hours.</p>
-<div id="brakeTimeline" class="chart"></div>
+<div class="chart" id="brakeTimeline"></div>
 <div class="legend"><span><i style="background:#2050a0"></i>First standard set</span><span><i style="background:#914889"></i>After a change or in the shop</span><span><i style="background:#15705a"></i>Durable pad</span></div>
 </figure>
-<figure><figcaption>How life and service time change the decision</figcaption><div id="brakeCostMap" class="chart"></div>
+<figure><figcaption>How life and service time change the decision</figcaption><div class="chart" id="brakeCostMap"></div>
 <div class="legend"><span><i style="background:#dfac75"></i>Standard saves $300 or more</span><span><i style="background:#f3d9ba"></i>Standard saves under $300</span><span><i style="background:#e3e9ef"></i>Equal cost</span><span><i style="background:#c4e4db"></i>Durable saves under $300</span><span><i style="background:#79c0aa"></i>Durable saves $300 or more</span></div>
 </figure>
 </div>
@@ -90,23 +82,22 @@ button:hover{background:#f4f8fc}button:focus-visible,input:focus-visible,a:focus
 <li><strong>Both pads have zero value at the cutoff.</strong> Treat them as discarded with no salvage credit or disposal charge. The comparison assigns no dollar value to a shorter stopping distance within the acceptable range.</li>
 </ul>
 </details>
-<details class="lab-background">
-  <summary>Background</summary>
-  <p>Leila must keep a car available over a 24-hour schedule. Durable pads cost more at purchase. Standard pads can require several shop visits, each with a parts-and-labour charge and time off the road. The break-even premium is the most she can pay for the durable pads before the two options cost the same.</p>
-  <button id="openSlidePreview" type="button" aria-haspopup="dialog">Preview the related course slide</button>
-</details>
-<dialog class="slide-preview" id="relatedSlidePreview" aria-labelledby="slidePreviewTitle">
-  <div class="slide-preview-bar">
-    <h2 id="slidePreviewTitle">Week 1 · Slide 12</h2>
-    <div class="slide-preview-actions">
-      <button id="zoomSlidePreview" type="button">Zoom in</button>
-      <form method="dialog"><button type="submit" autofocus>Close</button></form>
-    </div>
-  </div>
-  <figure>
-    <img src="media/week-01-slide-12.webp" loading="lazy" width="1728" height="972"
-      alt="Which option would Leila buy? The cost table compares $1,000 for two standard-pad changes including downtime with a $600 purchase premium for the durable pads.">
-  </figure>
+
+<dialog aria-labelledby="slidePreviewTitle" class="slide-preview" data-slide-count="65" data-week="01" id="relatedSlidePreview">
+<div class="slide-preview-bar">
+<h2 aria-live="polite" id="slidePreviewTitle">Course slides</h2>
+<div class="slide-preview-actions">
+<button data-step="-1" type="button">Previous</button>
+<button data-step="1" type="button">Next</button>
+<button aria-pressed="false" data-zoom="" type="button">Zoom in</button>
+<a download="" href="../Slides/01_Quality.pdf">Download PDF</a>
+<form method="dialog"><button autofocus="" type="submit">Close</button></form>
+</div>
+</div>
+<div aria-label="Slide preview" class="slide-viewport" tabindex="0">
+<div class="preview-slide" hidden="" role="img"></div>
+<p class="slide-status" role="status"></p>
+</div>
 </dialog>
 </article></main>
 <script>
@@ -272,20 +263,6 @@ button:hover{background:#f4f8fc}button:focus-visible,input:focus-visible,a:focus
   renderBrakeCost();
 })();
 </script>
-<script>
-const previewButton = document.getElementById('openSlidePreview');
-const relatedSlide = document.getElementById('relatedSlidePreview');
-const zoomButton = document.getElementById('zoomSlidePreview');
-previewButton.addEventListener('click', () => relatedSlide.showModal());
-zoomButton.addEventListener('click', () => {
-  const enlarged = relatedSlide.classList.toggle('zoomed');
-  zoomButton.textContent = enlarged ? 'Zoom out' : 'Zoom in';
-});
-relatedSlide.addEventListener('close', () => {
-  relatedSlide.classList.remove('zoomed');
-  zoomButton.textContent = 'Zoom in';
-  previewButton.focus();
-});
-</script>
+
 </body>
 </html>

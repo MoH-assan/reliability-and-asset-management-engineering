@@ -165,13 +165,6 @@ for(const section of document.querySelectorAll('.pump-activity')){
 
 (() => {
   const activities = [...document.querySelectorAll('.pump-activity')];
-  const lab = document.getElementById('pump-labs');
-  const dialog = document.getElementById('relatedSlidePreview');
-  const title = document.getElementById('slidePreviewTitle');
-  const zoom = document.getElementById('zoomSlidePreview');
-  const figure = dialog.querySelector('figure');
-  const image = figure.querySelector('img');
-  let previewTrigger;
   let current;
 
   function showActivity() {
@@ -187,7 +180,7 @@ for(const section of document.querySelectorAll('.pump-activity')){
       }
     }
     const heading = target.querySelector('h1');
-    document.title = heading.textContent + ' · MIE1721H';
+    document.title = heading.textContent + ' · Reliability and Asset Management Engineering';
     if (current) {
       heading.focus({preventScroll: true});
       window.scrollTo(0, 0);
@@ -200,26 +193,6 @@ for(const section of document.querySelectorAll('.pump-activity')){
     current = target;
   }
 
-  function setZoom(enlarged) {
-    dialog.classList.toggle('zoomed', enlarged);
-    zoom.textContent = enlarged ? 'Zoom out' : 'Zoom in';
-    zoom.setAttribute('aria-pressed', String(enlarged));
-    if (!enlarged) figure.scrollTo(0, 0);
-  }
-
-  lab.addEventListener('click', event => {
-    const trigger = event.target.closest('button[data-preview-page]');
-    if (!trigger) return;
-    previewTrigger = trigger;
-    const page = trigger.dataset.previewPage;
-    title.textContent = 'Week 2 · Slide ' + page;
-    image.alt = 'Slide ' + page + ' from Reliability from life data';
-    image.src = 'media/week-02-slide-' + page + '.webp';
-    setZoom(false);
-    dialog.showModal();
-  });
-  zoom.addEventListener('click', () => setZoom(!dialog.classList.contains('zoomed')));
-  dialog.addEventListener('close', () => previewTrigger?.focus());
   window.addEventListener('hashchange', showActivity);
   showActivity();
 })();
