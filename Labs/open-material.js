@@ -10,5 +10,10 @@
     location.replace('../Slides/01_Quality_Lecture_Notes.pdf');
     return;
   }
+  if (week==='2') {
+    const target = /^lab-/.test(route) ? '#'+route : '';
+    location.replace('reliability-activities.html'+target);
+    return;
+  }
   location.replace(week==='1' && route==='lab-brake-case' ? 'brake-costs.html' : 'index.html');
 })();
