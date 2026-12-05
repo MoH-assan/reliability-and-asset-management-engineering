@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>Week 1 break check-in</title>
 <style>
   :root { color-scheme: light; color: #21354a; background: #f3f7fb; font: 1rem/1.55 system-ui, sans-serif; }
@@ -16,7 +17,6 @@
   fieldset { margin: 1.2rem 0; border: 1px solid #cbd9e9; border-radius: .3rem; }
   legend { color: #203e60; font-weight: 650; }
   label { display: block; padding: .35rem 0; }
-  textarea { box-sizing: border-box; width: 100%; resize: vertical; font: inherit; }
   button { padding: .6rem .95rem; border: 0; border-radius: .3rem; color: white; background: #2050a0; font: inherit; cursor: pointer; }
   .result { margin: .4rem 0 0; font-weight: 600; }
   .correct { color: #116452; }
@@ -29,7 +29,7 @@
 <main>
   <a href="./">Interactive material</a>
   <h1>Week 1 break check-in</h1>
-  <p class="note">Optional and ungraded. This preview works in your browser and collects no responses.</p>
+  <p class="note">Optional and ungraded. The practice questions are checked in your browser.</p>
   <noscript><p>Enable JavaScript to try the check-in.</p></noscript>
   <p><a id="check-link" href="#check">Knowledge check</a> · <a href="#feedback">Quick teaching feedback</a></p>
   <div id="check" hidden>
@@ -78,15 +78,7 @@
   </div>
   <section id="feedback" hidden>
     <h2>Quick teaching feedback</h2>
-    <fieldset>
-      <legend>How was the pace of the preceding section?</legend>
-      <label><input type="radio" name="pace"> Too slow</label>
-      <label><input type="radio" name="pace"> About right</label>
-      <label><input type="radio" name="pace"> Too fast</label>
-    </fieldset>
-    <label for="comment">What helped your learning, or what would you like explained differently?</label>
-    <textarea id="comment" rows="3" autocomplete="off"></textarea>
-    <p>In class, the separate feedback form will send your response to the instructor.</p>
+    <p>Use the feedback QR code shared by your instructor in class. The form is private, optional and ungraded.</p>
   </section>
 </main>
 <script>
