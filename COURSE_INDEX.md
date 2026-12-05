@@ -2,7 +2,7 @@
 
 ## Current Recast opening lectures
 
-[Course introduction and quality](Slides/Recast/01_Quality.pdf) is the current 77-slide lecture used in the Brake pad costs preview. Its cross-lecture links use [the companion Recast reliability lecture](Slides/Recast/02_Reliability.pdf).
+[Course introduction and quality](Slides/Recast/01_Quality.pdf) is the current 79-slide lecture used in the Brake pad costs preview. Its cross-lecture links use [the companion Recast reliability lecture](Slides/Recast/02_Reliability.pdf).
 
 ## Archived thirteen-week release
 
