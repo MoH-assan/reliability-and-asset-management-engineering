@@ -6,10 +6,6 @@
     location.replace('../Slides/'+stem+'.pdf#page='+slide[1]);
     return;
   }
-  if (week==='1' && /^notes(?:-\d+)?$/.test(route)) {
-    location.replace('../Slides/01_Quality_Lecture_Notes.pdf');
-    return;
-  }
   if (week==='2') {
     const target = /^lab-/.test(route) ? '#'+route : '';
     location.replace('reliability-activities.html'+target);
