@@ -1,0 +1,27 @@
+.activity-page {
+  margin: 0;
+  color: #172f44;
+  background: #f6f8fa;
+  font: 16px/1.5 "Segoe UI", Arial, sans-serif;
+}
+.activity-page .course-header { display: block; padding: 0; }
+.activity-page .course-header .course-brand { padding-block: .85rem .6rem; }
+.activity-page #activity-main { max-width: 1280px; margin: auto; padding: clamp(1rem, 3vw, 2rem); }
+.activity-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin: 0 0 1rem; }
+.activity-toolbar select { min-width: 0; max-width: 100%; padding: .4rem; border: 1px solid #a9bed6; background: white; }
+.activity-toolbar a { margin-left: auto; }
+.activity-context { color: #445c70; margin: 0 0 1rem; max-width: 84ch; }
+.activity-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+#releaseDesign { padding: .3rem .5rem; border: 1px solid #a9bed6; background: white; }
+.activity-page :is(a,button,select,input):focus-visible { outline: 2px solid #bb7d13; outline-offset: 3px; }
+.activity-page article > h1,.activity-page .focused-reliability > h1 { font-size: clamp(1.55rem, 3vw, 2rem); line-height: 1.2; margin: 0 0 .55rem; }
+.focused-reliability { padding: clamp(.9rem, 2vw, 1.45rem); background: white; border: 1px solid #d5dfe8; border-radius: .4rem; }
+.focused-reliability .chart-window { overflow-x: auto; }
+.focused-reliability .grid2,.focused-reliability .grid3 { min-width: 0; }
+.activity-page #input-title,.activity-page #result-title { margin: 0 0 .65rem; font-size: 1.15rem; }
+.activity-page #reset { margin-top: .75rem; }
+.activity-page [hidden] { display: none !important; }
+@media (max-width: 620px) {
+  .activity-toolbar a { margin-left: 0; }
+  .activity-page .activity-toolbar select { flex: 1 1 12rem; }
+}

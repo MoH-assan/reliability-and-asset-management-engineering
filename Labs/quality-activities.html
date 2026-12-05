@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 activities · MIE1721H</title>
+<link rel="stylesheet" href="../course.css">
+<style>
+:root{--navy:#304050;--blue:#2050a0;--pale:#eaf3fa;--line:#a9bed6;--ink:#15283b;--muted:#667788;--green:#388856;--red:#be4748;--orange:#e09134}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+button,input,select{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer;border:1px solid var(--line);border-radius:5px;padding:8px 14px;background:white;color:var(--navy)}button:hover{background:var(--pale)}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+header{background:var(--navy);color:white;padding:12px 22px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}header img{width:235px;background:white;padding:5px;border-radius:3px}header .course{flex:1;min-width:240px}header strong{display:block}header small{color:#d4e2ef}.mode{display:flex;gap:5px}.mode button{background:#214b79;color:white;border-color:#7497b9}.mode .active{background:white;color:var(--navy)}
+main{max-width:1350px;margin:auto;padding:20px}#slidesView{max-width:1250px;margin:auto}.slide-wrap{position:relative;background:white;box-shadow:0 3px 15px #30405018;aspect-ratio:16/9}#slideImage{display:block;width:100%;height:100%;object-fit:contain}.slide-hotspots{position:absolute;left:16.1%;right:4.1%;bottom:1.15%;height:7.1%;display:grid;grid-template-columns:repeat(6,1fr);gap:.6%}.slide-hotspots button{padding:0;background:transparent;border:0;border-radius:0}.slide-hotspots button:hover{background:#e0913428}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.toolbar select{flex:1;min-width:230px;padding:8px;border:1px solid var(--line);background:white;color:var(--ink)}.hint{color:var(--muted);font-size:14px}.lab-link{color:var(--blue);font-weight:600;background:var(--pale)}.related{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+#labView[hidden],#slidesView[hidden],[hidden]{display:none!important}.lab-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.lab-nav{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}.lab-nav .active{background:var(--blue);color:white;border-color:var(--blue)}.lab-panel{background:white;padding:24px;border:1px solid #d7e2ed;border-radius:6px}h1{font-size:27px;line-height:1.25;margin:0 0 12px}h2{font-size:21px;color:var(--navy);margin:24px 0 10px}p{margin:10px 0}.intro{max-width:920px;font-size:18px}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;background:var(--pale);padding:18px;margin:20px 0;border-radius:5px}label{display:block;font-weight:600}label output{color:var(--blue);float:right;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--blue);display:block;margin:12px 0 2px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:18px 0}.metric{padding:13px 16px;border-left:4px solid var(--blue);background:#f4f8fc}.metric strong{display:block;font-size:25px;color:var(--navy);font-variant-numeric:tabular-nums}.metric span{color:var(--muted);font-size:14px}.chart{width:100%;background:white;overflow:hidden}.chart svg{width:100%;height:auto;display:block}.takeaway{background:var(--pale);padding:14px 18px;font-weight:600;margin:18px 0}.assumptions{border-top:1px solid #d7e2ed;padding-top:12px;color:#536679;font-size:14px}.prompt{padding:12px 18px;border-left:3px solid var(--orange);margin:16px 0}.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}.legend i{width:12px;height:12px;display:inline-block;border-radius:50%;margin-right:6px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}table{width:100%;border-collapse:collapse;margin:15px 0}th,td{text-align:left;padding:12px;border-bottom:1px solid #d7e2ed}thead{background:var(--pale)}td strong{font-size:22px}caption{text-align:left;font-weight:600;padding:8px 0}.good{color:var(--green)}.bad{color:var(--red)}.warn{color:#996018}details{margin:16px 0}summary{cursor:pointer;color:var(--blue);font-weight:600}.lab-bottom{display:flex;justify-content:space-between;margin-top:18px;gap:10px}.sources{font-size:14px;color:var(--muted);margin-top:24px}.sources a,a{color:var(--blue)}.status{font-weight:700;font-size:20px}.footer-note{padding:18px 0;font-size:13px;color:var(--muted)}
+@media(max-width:720px){main{padding:10px}.lab-panel{padding:17px}.grid2{grid-template-columns:1fr}header{padding:12px}header img{width:190px}h1{font-size:23px}th,td{padding:9px 5px}.toolbar button{padding:7px 10px}.metrics{grid-template-columns:1fr 1fr}}
+@media print{header,.toolbar,.related,.lab-top,.lab-nav,.lab-bottom,.controls,.footer-note{display:none}main{max-width:none;padding:0}.lab-panel{border:0}#slidesView .slide-wrap{box-shadow:none}button{display:none}}
+.chart-hint{display:none}@media(max-width:720px){.chart{overflow-x:auto}.chart svg{min-width:900px}.chart-hint{display:block;color:var(--muted);font-size:14px}}
+.car-scroll{overflow-x:auto}.car-scroll input,.car-scroll select{width:6em;padding:.35em}.car-scroll table{min-width:545px}.car-scroll td:last-child{font-weight:bold}header{background:#2050a0}.slide-hotspots button:focus-visible{outline:2px solid #2050a0}
+.slide-hotspots button.map-current,.footer-hits button.map-current{outline:3px solid #b65c00;outline-offset:-2px;background:rgba(250,178,60,.16)}
+.slide-hotspots button.map-return,.footer-hits button.map-return{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 0 0 3.4%;line-height:1.12;background:#103468;color:#fff;border:0;text-align:left;white-space:nowrap;font-family:Arial,sans-serif}
+.map-return span{font-size:clamp(5px,1.4cqw,24px);color:#d8e8fa}.map-return strong{font-size:clamp(7px,2.05cqw,36px)}
+.map-return.multi-focus strong{font-size:1.45cqw;line-height:1.05;white-space:normal;max-width:98%}
+#slideHotspots,#footerHits{container-type:inline-size}
+
+.measurement-sample{max-width:820px}.sample-plots{max-width:640px;margin:.65rem 0}.sample-plots svg,.sample-speed svg{display:block;width:100%;height:auto}
+.sample-plots.sample-pair{max-width:820px;display:grid;grid-template-columns:430fr 251fr;align-items:start;gap:1rem}
+.sample-speed{max-width:530px}.sample-caption{font-size:.92rem;color:#425b6d}
+.measurement-sample .sample-controls{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 .8rem}
+.measurement-sample label{display:inline-block;margin:.4rem .65rem .4rem 0}.measurement-sample select{margin-left:.3rem}
+.sample-answer:empty{display:none}.sample-answer:not(:empty){border-left:4px solid #08766e;padding:.45rem .8rem;background:#ecf5f5}
+@media(max-width:620px){.sample-plots.sample-pair{display:block}.sample-plots.sample-pair svg+svg{width:70%;max-width:225px}.measurement-sample .sample-controls button{padding:.45rem .65rem}}
+
+</style>
+<style>#notesView{max-width:940px;margin:auto}.notes-head,.notes-links,.notes-pager{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.notes-head{justify-content:space-between;margin:9px 0 17px}.notes-head h1{margin:0}.notes-head a,.notes-links a,.lab-reading a{font-weight:600}.notes-pager{margin:0 0 16px}.notes-pager label{font-weight:650}.notes-pager select{min-width:0;max-width:100%;border:1px solid var(--line);border-radius:4px;padding:7px;background:white;color:var(--ink)}.notes-card{background:white;border:1px solid #cfdae5;border-top:3px solid var(--blue);padding:22px 27px;border-radius:5px}.notes-card small{color:var(--muted);font-weight:650}.notes-card h2,.lab-reading h2{margin:8px 0 11px;line-height:1.25}.notes-card p,.lab-reading p{max-width:80ch}.notes-card .prompt{background:var(--pale)}.lab-reading{padding:9px 14px;border-left:3px solid var(--blue);background:#eaf2f8;border-radius:3px}.lab-reading h2{font-size:1.1rem}.lab-reading p{margin:.6em 0}.mode{flex-wrap:wrap}.mode button{white-space:nowrap}@media(max-width:720px){.notes-card{padding:16px}.notes-pager{display:grid;grid-template-columns:1fr;gap:4px}.notes-pager select{width:100%}.lab-reading{padding:8px 10px}}</style>
+<style>.all-labs-link{display:inline-block;align-self:center;padding:5px 8px;color:#2050a0;background:white;border-radius:3px;font:600 13px/1.3 "Segoe UI",Arial,sans-serif;white-space:nowrap;text-decoration:underline}</style>
+<link rel="stylesheet" href="activity.css">
+</head><body class="activity-page">
+<header class="course-header">
+  <div class="course-shell course-brand"><strong>MIE1721H</strong><span>Reliability and Asset Management</span></div>
+  <nav class="course-tabs course-shell" aria-label="Course materials">
+    <a href="../index.html">Slides</a>
+    <a href="index.html" aria-current="location">Interactive material</a>
+  </nav>
+</header>
+<main id="activity-main" tabindex="-1">
+<div class="activity-toolbar">
+  <label for="activity-picker">Activity</label><select id="activity-picker"></select>
+  <a id="activity-slide" target="_blank" rel="noopener">Related PDF slide</a>
+</div><article class="lab-panel" hidden="" id="focus-lab-brake-case"><h1>Brake acceptance test</h1><p class="activity-context">A dry stop from 60 mph must be within 185 ft. Select a design and decide whether to accept it.</p><div id="brakeCaseApp">
+<div class="controls"><div class="activity-actions"><label for="releaseDesign">Pad design</label><select id="releaseDesign"><option value="187">Prototype</option><option value="179">Revised pad</option></select></div></div>
+<p class="takeaway" id="releaseMeasurement"></p>
+<div class="activity-actions"><button id="releaseAccept" type="button">Accept delivery</button><button id="releaseDecline" type="button">Decline delivery</button></div>
+<p id="releaseResult" role="status"></p>
+</div></article>
+<article class="lab-panel" hidden="" id="focus-lab-car"><h1>Car specification</h1><p class="activity-context">Change an observation to see whether the car meets every requirement.</p>
+
+
+<div><button id="carA" type="button">Load car A</button> <button id="carB" type="button">Load car B</button></div>
+<div class="car-scroll"><table><caption>Car acceptance record</caption><thead><tr><th>Characteristic</th><th>Target</th><th>Requirement</th><th>Your observation</th><th>Result</th></tr></thead><tbody id="carRows"></tbody></table></div>
+<p aria-live="polite" class="takeaway" id="carResult"></p>
+
+
+</article>
+<article class="lab-panel" hidden="" id="focus-lab-quality"><h1>Acceptance sample</h1><p class="activity-context">Shift or spread the readings while the 95–105 km/h specification stays fixed.</p>
+
+
+<h2>Shift a separate ten-car sample</h2>
+
+<div class="controls">
+<label for="qShift">Shift in indicated speed <output id="qShiftOut"></output><input id="qShift" max="6" min="-6" step=".25" type="range" value="0"/></label>
+<label for="qSpread">Spread multiplier <output id="qSpreadOut"></output><input id="qSpread" max="2" min=".25" step=".05" type="range" value="1"/></label>
+<div><button id="qReset">Reset sample</button><p class="hint">Blue: within specification. Red: outside.</p></div>
+</div>
+<div class="chart" id="qualityChart"></div><div aria-live="polite" class="metrics" id="qualityMetrics"></div>
+
+
+
+<h2>One car and five cars at release</h2><div id="quality-speed-sample"></div></article>
+<article class="lab-panel" hidden="" id="focus-lab-process"><h1>Process control</h1><p class="activity-context">Move the process mean or change its spread, then compare yield and capability.</p>
+
+<div class="controls"><label for="pMean">Process mean (km/h) <output id="pMeanOut"></output><input id="pMean" max="106" min="94" step="0.25" type="range" value="100"/></label><label for="pSigma">Process SD (km/h) <output id="pSigmaOut"></output><input id="pSigma" max="4" min="0.5" step="0.25" type="range" value="1.5"/></label></div>
+<div class="chart" id="processChart"></div><div aria-live="polite" class="metrics" id="processMetrics"></div>
+
+<h2>Would the subgroup trigger an investigation?</h2>
+<p>Five adjacent cars form a subgroup. An earlier stable period gave a grand mean of 100 and a mean range of 3.50 km/h. With subgroup size five, the mean-chart limits are 100 ± 0.577 × 3.50 and the range-chart limits are 0 and 2.114 × 3.50.</p>
+<div class="controls"><label for="pGroup">Shift all five readings (km/h) <output id="pGroupOut"></output><input id="pGroup" max="5" min="-5" step="0.25" type="range" value="3"/></label></div><p id="pReadings"></p><div aria-live="polite" class="metrics" id="groupMetrics"></div>
+
+
+</article>
+<article class="lab-panel" hidden="" id="focus-lab-probability"><h1>Probability and combined tests</h1><p class="activity-context">Take a slice through the pad histories or change the pass chances in the tests below.</p>
+
+<h2>Compare the pads at six and eight operating hours</h2><div id="probability-pad-sample"></div>
+<h2>What chance does a car have of passing both tests?</h2>
+<div class="controls"><label for="bFlow">P(speedometer passes), % <output id="bFlowOut"></output><input id="bFlow" max="100" min="0" step="1" type="range" value="95"/></label><label for="bStart">P(start passes | speedometer passes), % <output id="bStartOut"></output><input id="bStart" max="100" min="0" step="1" type="range" value="90"/></label></div><div aria-live="polite" class="metrics" id="probMetrics"></div>
+
+<h2>Count passes across five cars</h2><p>In a separate batch exercise, test one start on each of five cars. Each independent trial has the same pass probability.</p>
+<div class="controls"><label for="bTrial">Per-car start pass probability, % <output id="bTrialOut"></output><input id="bTrial" max="100" min="0" step="1" type="range" value="90"/></label></div><div class="chart" id="batchChart"></div><div aria-live="polite" class="metrics" id="batchMetrics"></div>
+
+</article>
+<article class="lab-panel" hidden="" id="focus-lab-cohort"><h1>Who is in the denominator?</h1><p class="activity-context">Enter the three cohort counts and choose the denominator for each question.</p><div id="cohortApp"></div></article>
+<article class="lab-panel" hidden="" id="focus-lab-life"><h1>Survival</h1><p class="activity-context">Move the time slider to count how many of ten original pumps are still running.</p>
+
+<div class="controls"><label for="lTime">Mission end (h) <output id="lTimeOut"></output><input id="lTime" max="550" min="0" step="5" type="range" value="250"/></label></div><div class="chart" id="lifeChart"></div><div aria-live="polite" class="metrics" id="lifeMetrics"></div>
+
+
+</article>
+<article class="lab-panel" hidden="" id="focus-lab-availability"><h1>Availability</h1><p class="activity-context">Change the failure and repair times over a 100-hour observation.</p>
+
+<div class="controls">
+<label for="aFailure">First failure time <output id="aFailureOut"></output><input id="aFailure" max="80" min="20" step="1" type="range" value="60"/></label>
+<label for="aRepair">Repair duration <output id="aRepairOut"></output><input id="aRepair" max="60" min="0" step="1" type="range" value="20"/></label>
+</div>
+<div class="chart" id="availabilityChart"></div><div aria-live="polite" class="metrics" id="availabilityMetrics"></div>
+
+
+
+</article>
+<article class="lab-panel" hidden="" id="focus-lab-replacement"><h1>Replacement</h1><p class="activity-context">Change the replacement age, costs or Weibull shape and compare the cost rates.</p>
+
+<div class="controls">
+<label for="rShape">Weibull shape β <output id="rShapeOut"></output><input id="rShape" max="4" min="1" step=".25" type="range" value="2"/></label>
+<label for="rPlanned">Planned replacement cost <output id="rPlannedOut"></output><input id="rPlanned" max="300" min="50" step="10" type="range" value="100"/></label>
+<label for="rFailure">Corrective replacement cost <output id="rFailureOut"></output><input id="rFailure" max="1500" min="400" step="25" type="range" value="600"/></label>
+<label for="rAge">Chosen replacement age τ <output id="rAgeOut"></output><input id="rAge" max="1500" min="50" step="5" type="range" value="250"/></label>
+</div>
+<div class="chart" id="replacementChart"></div><div class="legend"><span><i style="background:var(--blue)"></i>Age replacement</span><span><i style="background:var(--muted)"></i>Failure only (dashed)</span><span><i style="background:var(--orange)"></i>Chosen age</span><span><i style="background:var(--green)"></i>Best searched age</span></div><div aria-live="polite" class="metrics" id="replacementMetrics"></div>
+<p aria-live="polite" class="takeaway" id="replacementStatus"></p>
+
+
+
+</article>
+<article class="lab-panel" hidden="" id="focus-lab-inspection"><h1>Inspection policies</h1><p class="activity-context">Change when the asset is inspected and how long the response takes.</p>
+
+<div class="controls">
+<label for="iInterval">Inspection interval <output id="iIntervalOut"></output><input id="iInterval" max="120" min="10" step="5" type="range" value="60"/></label>
+<label for="iResponse">Time needed after detection <output id="iResponseOut"></output><input id="iResponse" max="60" min="0" step="1" type="range" value="20"/></label>
+</div>
+<div class="chart" id="inspectionChart"></div><div aria-live="polite" class="metrics" id="inspectionMetrics"></div>
+<p aria-live="polite" class="status" id="inspectionStatus"></p>
+
+
+<h2>Which inspection and replacement rule costs least?</h2>
+<p>Consider a separate 100 h campaign. Of the pumps, 80% stay healthy, 10% would fail at 80 h and 10% at 95 h. A perfect visit detects a developing fault from 20 h before failure. Planned replacement costs 100 units and takes 10 h. Corrective replacement costs 600. A replacement lasts through the campaign.</p>
+<div class="controls"><label for="jCost">Cost per visit (units) <output id="jCostOut"></output><input id="jCost" max="110" min="0" step="1" type="range" value="20"/></label></div>
+<table><caption>Expected cost per pump for one campaign</caption><thead><tr><th scope="col">Inspection and action rule</th><th scope="col">Expected visits</th><th scope="col">Cost</th></tr></thead><tbody id="jointRows"></tbody></table>
+<p aria-live="polite" class="status" id="jointStatus"></p>
+
+</article>
+<article class="lab-panel" hidden="" id="focus-lab-ai"><h1>AI and remaining life</h1><p class="activity-context">Change the alarm error rates or compare the remaining-life forecast with the response time.</p>
+
+<div class="controls">
+<label for="aiPrevalence">Assets with the fault <output id="aiPrevalenceOut"></output><input id="aiPrevalence" max="30" min=".1" step=".1" type="range" value="2"/></label>
+<label for="aiSensitivity">Sensitivity <output id="aiSensitivityOut"></output><input id="aiSensitivity" max="100" min="50" step="1" type="range" value="90"/></label>
+<label for="aiFpr">False-positive rate <output id="aiFprOut"></output><input id="aiFpr" max="20" min="0" step=".5" type="range" value="5"/></label>
+</div>
+<table><caption>Expected counts out of 1,000 assets</caption><thead><tr><th scope="col">Actual state</th><th scope="col">AI alarm</th><th scope="col">No alarm</th></tr></thead><tbody><tr><th scope="row">Target fault present</th><td class="good" id="aiTP"></td><td class="bad" id="aiFN"></td></tr><tr><th scope="row">Target fault absent</th><td class="warn" id="aiFP"></td><td id="aiTN"></td></tr></tbody></table>
+<div aria-live="polite" class="metrics" id="aiMetrics"></div>
+
+
+<h2>Remaining useful life and maintenance lead time</h2>
+<p>Now use a simple assumed RUL distribution. A point estimate alone cannot show the chance of running out of time before an action can finish.</p>
+<div class="controls">
+<label for="aiRul">Centre of RUL range <output id="aiRulOut"></output><input id="aiRul" max="120" min="40" step="5" type="range" value="60"/></label>
+<label for="aiWidth">Half-width of RUL range <output id="aiWidthOut"></output><input id="aiWidth" max="40" min="5" step="5" type="range" value="40"/></label>
+<label for="aiLead">Time until action can finish <output id="aiLeadOut"></output><input id="aiLead" max="160" min="0" step="5" type="range" value="30"/></label>
+</div>
+<div class="chart" id="rulChart"></div><div aria-live="polite" class="metrics" id="rulMetrics"></div>
+
+
+</article>
+</main>
+<noscript>Enable JavaScript to use the controls in this activity.</noscript>
+<script src="quality-activities.js"></script>
+</body></html>

@@ -48,7 +48,7 @@ button:hover{background:#f4f8fc}button:focus-visible,input:focus-visible,a:focus
       <a href="index.html" aria-current="location">Interactive material</a>
     </nav>
   </header>
-<main><article class="lab-panel" id="lab-brakecost">
+<main><p class="brake-slide-link"><a target="_blank" rel="noopener" href="../Slides/01_Quality.pdf#page=12">PDF slide 12 · Compare pad costs ↗</a></p><article class="lab-panel" id="lab-brakecost">
 <h1>When is the durable pad worth the premium?</h1>
 <p class="intro">Compare the two pads over the same 24 scheduled hours. Change how long a standard pad lasts and how long each change takes. The durable pad costs $600 extra and lasts the full schedule.</p>
 <div class="controls brake-controls">
@@ -69,8 +69,8 @@ button:hover{background:#f4f8fc}button:focus-visible,input:focus-visible,a:focus
 </figure>
 </div>
 <p class="prompt">Try a 12-hour standard pad with 2 hours in the shop. Does your recommendation change? Then reset and increase shop time to 8 hours. Why does one booked change disappear?</p>
-<section class="assumptions" aria-labelledby="brakeAssumptions">
-<h2 id="brakeAssumptions">Model assumptions</h2>
+<details class="assumptions">
+<summary id="brakeAssumptions">Model assumptions</summary>
 <ul>
 <li><strong>Purchase prices stay fixed.</strong> The standard pad has no purchase premium. The durable pad costs $600 extra. Both prices are independent of the two sliders.</li>
 <li><strong>Parts and labour cost $300 per change.</strong> The shop-time slider changes the timing and downtime. The $300 charge stays fixed. Each hour of lost service costs $100.</li>
@@ -78,7 +78,7 @@ button:hover{background:#f4f8fc}button:focus-visible,input:focus-visible,a:focus
 <li><strong>Compare the first 24 scheduled hours.</strong> Count each job started before hour 24 and only the shop hours inside the window.</li>
 <li><strong>Both pads have zero value at the cutoff.</strong> Treat them as discarded with no salvage credit or disposal charge. The comparison assigns no dollar value to a shorter stopping distance within the acceptable range.</li>
 </ul>
-</section>
+</details>
 </article></main>
 <script>
 (() => {

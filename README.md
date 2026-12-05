@@ -8,7 +8,7 @@ Student teaching materials for MIE1721H, prepared by Mohamed Abubakr Hassan. The
 
 | Resource | Contents |
 | --- | --- |
-| [Interactive course](Labs/index.html) | Weekly viewers and 53 activities across 13 weeks |
+| [Interactive course](Labs/index.html) | 52 interactive activities across 13 weeks, with links to the related PDF slides |
 | [Lecture collection](Slides/MIE1721H_All_Weeks.pdf) | 13 weekly lectures in one bookmarked PDF |
 | [Write-in workbook](OneNote_Workbook.pdf) | Blank plots, tables, and diagrams for worked examples |
 | [Week 1 reading notes](Slides/01_Quality_Lecture_Notes.pdf) | Notes for the opening quality and reliability case |
