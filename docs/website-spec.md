@@ -15,4 +15,6 @@ The site helps students find a reliability activity, try it, and open the relate
 
 Identify the affected requirement and write its acceptance criteria before editing. For a cross-course change, record the matching course requirement and the intended lecture or slide source ID. Update this specification when the intended website behaviour changes and preserve existing public URLs. Keep student-facing navigation focused on the activities.
 
+For a feature, record requirements, implementation plan and validation together. See the [brake preview requirements](features/brake-slide-preview/requirements.md), [plan](features/brake-slide-preview/plan.md) and [validation](features/brake-slide-preview/validation.md) for an example.
+
 Run the browser acceptance check from the repository root using `python scripts/verify_site.py`. It requires Playwright and Chromium. Run the course release verification when a change affects PDFs, slide previews or permanent links. Keep teaching-feedback responses and instructor material in private systems.
